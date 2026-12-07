@@ -60,17 +60,17 @@ A product-browsing frontend focused on practical application patterns and a resp
 
 ---
 
-## 📊 GitHub Stats
+## 📊 GitHub Stats & Activity
 
 <p align="center">
   <img
     height="180"
-    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg"
+    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg?v=2"
     alt="GitHub profile statistics"
   />
   <img
     height="180"
-    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg"
+    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg?v=2"
     alt="Most used programming languages"
   />
 </p>
