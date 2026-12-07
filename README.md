@@ -17,38 +17,35 @@ Full-stack developer with **[ADD: X years]** of professional experience building
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <strong>Frontend</strong><br/><br/>
-      <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-      <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222" alt="JavaScript" />
-      <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-      <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Query" />
-      <img src="https://img.shields.io/badge/Zustand-443E38?style=flat-square" alt="Zustand" />
+    <td width="50%" align="center" valign="middle">
+      <h3>Frontend</h3>
+      <img src="https://skillicons.dev/icons?i=react,ts,js,vite,tailwind&perline=5" alt="Frontend technologies: React, TypeScript, JavaScript, Vite, Tailwind CSS" />
+      <br/>
+      <sub>React · TypeScript · JavaScript · Vite · Tailwind CSS</sub>
+      <br/>
+      <sub>TanStack Query · Zustand</sub>
     </td>
-    <td width="50%" valign="top">
-      <strong>Backend</strong><br/><br/>
-      <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
-      <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
-      <img src="https://img.shields.io/badge/C%23%20%2F%20ASP.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="C# / ASP.NET" />
+    <td width="50%" align="center" valign="middle">
+      <h3>Backend</h3>
+      <img src="https://skillicons.dev/icons?i=nodejs,express,dotnet&perline=3" alt="Backend technologies: Node.js, Express, .NET" />
+      <br/>
+      <sub>Node.js · Express · C# · ASP.NET MVC</sub>
     </td>
   </tr>
   <tr>
-    <td width="50%" valign="top">
-      <strong>Data</strong><br/><br/>
-      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-      <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma" />
-      <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
-      <img src="https://img.shields.io/badge/SQL_Server-CC2927?style=flat-square&logo=microsoftsqlserver&logoColor=white" alt="SQL Server" />
-      <img src="https://img.shields.io/badge/Entity_Framework_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt="Entity Framework Core" />
+    <td width="50%" align="center" valign="middle">
+      <h3>Data</h3>
+      <img src="https://skillicons.dev/icons?i=postgres,prisma,redis&perline=3" alt="Data technologies: PostgreSQL, Prisma, Redis" />
+      <br/>
+      <sub>PostgreSQL · Prisma · Redis</sub>
+      <br/>
+      <sub>SQL Server · Entity Framework Core</sub>
     </td>
-    <td width="50%" valign="top">
-      <strong>DevOps</strong><br/><br/>
-      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-      <img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Compose" />
-      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
-      <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+    <td width="50%" align="center" valign="middle">
+      <h3>DevOps</h3>
+      <img src="https://skillicons.dev/icons?i=docker,git,githubactions&perline=3" alt="DevOps tools: Docker, Git, GitHub Actions" />
+      <br/>
+      <sub>Docker · Docker Compose · Git · GitHub Actions</sub>
     </td>
   </tr>
 </table>
