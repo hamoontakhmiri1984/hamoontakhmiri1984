@@ -17,40 +17,44 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 
 ## Technical Stack
 
-**🎨 Frontend**
-
-<p align="center">
+<p align="left">
+  <img src="https://img.shields.io/badge/🎨%20Frontend-2563EB?style=for-the-badge&logo=react&logoColor=white" alt="Frontend" />
+</p>
+<p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=react,ts,js,vite,tailwind&perline=5" alt="React, TypeScript, JavaScript, Vite, Tailwind CSS" />
   </a>
 </p>
-<p align="center"><sub>Also: TanStack Query · Zustand</sub></p>
+<p align="left"><sub>Also: TanStack Query · Zustand</sub></p>
 
-**⚙️ Backend**
-
-<p align="center">
+<p align="left">
+  <img src="https://img.shields.io/badge/⚙️%20Backend-7C3AED?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Backend" />
+</p>
+<p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=nodejs,express,cs,dotnet&perline=4" alt="Node.js, Express, C#, .NET" />
   </a>
 </p>
 
-**🗄️ Data**
-
-<p align="center">
+<p align="left">
+  <img src="https://img.shields.io/badge/🗄️%20Data-D97706?style=for-the-badge&logo=postgresql&logoColor=white" alt="Data" />
+</p>
+<p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=postgres,prisma,redis&perline=3" alt="PostgreSQL, Prisma, Redis" />
   </a>
 </p>
-<p align="center"><sub>Also: SQL Server · Entity Framework Core</sub></p>
+<p align="left"><sub>Also: SQL Server · Entity Framework Core</sub></p>
 
-**🚀 DevOps**
-
-<p align="center">
+<p align="left">
+  <img src="https://img.shields.io/badge/🚀%20DevOps-16A34A?style=for-the-badge&logo=docker&logoColor=white" alt="DevOps" />
+</p>
+<p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=docker,git,github,githubactions&perline=4" alt="Docker, Git, GitHub, GitHub Actions" />
   </a>
 </p>
-<p align="center"><sub>Also: Docker Compose</sub></p>
+<p align="left"><sub>Also: Docker Compose</sub></p>
 
 ---
 
