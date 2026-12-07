@@ -1,66 +1,77 @@
 <p align="center">
   <img
-    src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=3500&pause=1000&color=00F7FF&center=true&vCenter=true&width=950&lines=Hi+there+%F0%9F%91%8B+I'm+Hamoon;Full-Stack+Web+Developer;React+%26+TypeScript+%7C+Node.js+%7C+C%23+%2F+.NET"
-    alt="Hi, I'm Hamoon — Full-Stack Web Developer"
+    src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=3500&pause=1000&color=00F7FF&center=true&vCenter=true&width=950&lines=Hi+there+%F0%9F%91%8B+I'm+Hamoon;Full-Stack+Software+Developer;React+%26+TypeScript+%7C+Node.js+%7C+C%23+%2F+.NET"
+    alt="Hi, I'm Hamoon — Full-Stack Software Developer"
   />
 </p>
 
 ---
 
-## 🚀 About Me
+## About Me
 
-I'm a **Full-Stack Web Developer** interested in building web applications from the user interface to the API and data layer.
-
-Most of my recent hands-on work is with **React, TypeScript, and Node.js**. I also work with **C#, ASP.NET MVC, and Entity Framework Code First**, and have used **PostgreSQL** and **SQL Server**.
-
-- 🧩 I enjoy clear component structure and maintainable application architecture.
-- ⚛️ I work with React, TypeScript, and practical state-management patterns.
-- 🔌 I build and connect APIs and work with relational databases.
-- 📚 I keep learning by building and improving real projects.
+Full-stack developer with **[ADD: X years]** of professional experience building web applications, APIs, and data-backed systems. My public work includes an examination platform with server-authoritative exam timing, question snapshots, role-based access, Redis-backed attempt coordination, and automated CI checks. My work spans **[ADD: the responsibilities you personally own — for example, system design, API development, data modeling, code review, mentoring, or deployments]**. I also work with C#/.NET and SQL Server; this experience is not yet represented by a public .NET project in my portfolio.
 
 ---
 
-## 🛠 Tech Stack
+## Technical Stack
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=react,ts,js,vite,html,css,tailwind,redux,nodejs,express,cs,dotnet,postgres,prisma,redis,docker,git,github,vscode" alt="Technologies: React, TypeScript, JavaScript, Vite, HTML, CSS, Tailwind, Redux, Node.js, Express, C#, .NET, PostgreSQL, Prisma, Redis, Docker, Git, GitHub, VS Code" />
-</p>
+**Frontend:** React 19, TypeScript, JavaScript, Vite, Tailwind CSS, TanStack Query, Zustand
 
----
+**Backend:** Node.js, Express, C#, ASP.NET MVC
 
-## ⭐ Featured Projects
+**Data:** PostgreSQL, Prisma, Redis, SQL Server, Entity Framework Core
 
-### 📝 Online Exam System
+**DevOps & Engineering:** Docker, Docker Compose, Git, GitHub Actions, CI
 
-A full-stack platform for managing online exams, with separate workflows for administrators, instructors, and students.
-
-- 🔐 Role-based access for administrators, instructors, and students
-- 🧠 Exam and question-bank management
-- ⏱ Timed exam sessions and submission flow
-- 📊 Attempt tracking, dashboards, and reports
-
-**Stack:** React, TypeScript, Vite, Node.js, Express, PostgreSQL, Prisma, Redis, Docker.
-
-📦 **[Repository](https://github.com/hamoontakhmiri1984/online-exam-v1)**
+*The public repositories currently demonstrate the React/TypeScript, Node/Express, PostgreSQL/Prisma, Redis, Docker, and CI parts of this stack. The C#/.NET and SQL Server experience needs a public project example.*
 
 ---
 
-### 🛍️ React Product Store
+## Featured Project
 
-A product-browsing frontend focused on practical application patterns and a responsive shopping experience.
+### Online Exam Platform
 
-- 🔎 Product search, filtering, and sorting
-- 📄 Pagination and URL-synced page state
-- ⚡ Server-state management with TanStack Query
-- 🛒 Persistent cart state with Zustand
+A role-based examination system for administrators, instructors, and students, covering question-bank management, scheduled exams, timed attempts, grading, and reporting.
 
-**Stack:** React, TypeScript, Vite, TanStack Query, Zustand, Tailwind CSS.
+**Engineering decisions**
 
-📦 **[Repository](https://github.com/hamoontakhmiri1984/react-product-store)**
+- **Server-owned exam lifecycle:** The API controls exam timing, expiration, answer revisions, and attempt completion. This prevents the browser clock from being the authority for exam results.
+- **Question snapshots:** Exam questions store snapshots of their text, options, and correct answer. Later changes to the source question bank therefore do not silently rewrite an existing exam.
+- **Attempt integrity:** A unique exam/student constraint prevents duplicate attempts. Answer revisions allow the server to reject stale autosave updates.
+- **Redis coordination:** Redis-backed client leases coordinate access to an active attempt and restrict competing browser-tab sessions. Redis is also part of the session and rate-limit infrastructure; it is not described as a generic cache for all application data.
+- **Relational persistence:** PostgreSQL and Prisma migrations manage users, roles, groups, exams, attempts, subscriptions, notifications, and support records.
+- **Delivery checks:** GitHub Actions runs database migrations, client and server builds, linting, tests, browser and accessibility checks, Docker builds, and Compose smoke checks.
+
+**Stack:** React 19, TypeScript, Vite, Tailwind CSS 4, Node.js 22, Express, PostgreSQL, Prisma, Redis, MinIO, Docker Compose.
+
+**Repository:** [hamoontakhmiri1984/online-exam-v1](https://github.com/hamoontakhmiri1984/online-exam-v1)
+
+**Live demo:** [ADD: verified public deployment URL, or remove this line if no public deployment is available]
 
 ---
 
-## 📊 GitHub Stats & Activity
+## Additional Project — Frontend Case Study
+
+### React Product Store
+
+A client-side product catalogue built against the public DummyJSON API. It is included as a focused frontend case study, not presented as a full-stack commerce system.
+
+**Technical decisions**
+
+- TanStack Query uses centralized query keys, a 60-second stale time, and `keepPreviousData` for paginated product queries.
+- Search, sorting, filters, and pagination are managed in a custom hook and synchronized with URL query parameters. Search input is debounced before query state changes.
+- Zustand persists only cart items. Totals are derived with selectors rather than stored as duplicate state.
+- API access is isolated in a service module, separate from UI components.
+
+**Stack:** React 19.2, TypeScript, Vite 7, Tailwind CSS 4, TanStack Query 5, Zustand 5, Axios, Material UI.
+
+**Repository:** [hamoontakhmiri1984/react-product-store](https://github.com/hamoontakhmiri1984/react-product-store)
+
+**Live demo:** [VERIFY: https://react-product-store-zeta.vercel.app/ before publishing as an active demo]
+
+---
+
+## GitHub Activity
 
 <p align="center">
   <img
@@ -71,13 +82,13 @@ A product-browsing frontend focused on practical application patterns and a resp
   <img
     height="180"
     src="./profile/languages.svg"
-    alt="Most used programming languages"
+    alt="Programming languages across public repositories"
   />
 </p>
 
 ---
 
-## 📫 Connect with me
+## Contact
 
 <p align="left">
   <a href="mailto:hamoon.takhmiri1984@gmail.com">
@@ -86,13 +97,4 @@ A product-browsing frontend focused on practical application patterns and a resp
   <a href="https://github.com/hamoontakhmiri1984">
     <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
-</p>
-
----
-
-<p align="center">
-  <b>
-    💡 Always learning, building, and improving.<br/>
-    🤝 Open to collaboration on interesting web development projects.
-  </b>
 </p>
