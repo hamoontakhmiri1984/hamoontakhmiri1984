@@ -17,7 +17,7 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 
 ## Technical Stack
 
-**<img src="https://img.shields.io/badge/🎨_FRONTEND-0EA5E9?style=for-the-badge" alt="Frontend" />**
+**🎨 Frontend**
 <p>
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -28,14 +28,14 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
   <img src="https://img.shields.io/badge/Zustand-443E38?style=for-the-badge" alt="Zustand" />
 </p>
 
-**<img src="https://img.shields.io/badge/⚙️_BACKEND-7C3AED?style=for-the-badge" alt="Backend" />**
+**⚙️ Backend**
 <p>
   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
   <img src="https://img.shields.io/badge/C%23%20%2F%20ASP.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="C# / ASP.NET" />
 </p>
 
-**<img src="https://img.shields.io/badge/🗄️_DATA-F59E0B?style=for-the-badge" alt="Data" />**
+**🗄️ Data**
 <p>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
   <img src="https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white" alt="Prisma" />
@@ -44,7 +44,7 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
   <img src="https://img.shields.io/badge/Entity_Framework_Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Entity Framework Core" />
 </p>
 
-**<img src="https://img.shields.io/badge/🚀_DEVOPS-16A34A?style=for-the-badge" alt="DevOps" />**
+**🚀 DevOps**
 <p>
   <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
