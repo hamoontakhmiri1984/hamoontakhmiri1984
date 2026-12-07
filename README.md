@@ -65,12 +65,12 @@ A product-browsing frontend focused on practical application patterns and a resp
 <p align="center">
   <img
     height="180"
-    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg?v=2"
+    src="./profile/stats.svg"
     alt="GitHub profile statistics"
   />
   <img
     height="180"
-    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg?v=2"
+    src="./profile/languages.svg"
     alt="Most used programming languages"
   />
 </p>
