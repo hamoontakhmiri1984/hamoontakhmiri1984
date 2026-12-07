@@ -9,7 +9,9 @@
 
 ## About Me
 
-Full-stack developer with **[ADD: X years]** of professional experience building web applications, APIs, and data-backed systems. My public work includes an examination platform with server-authoritative exam timing, question snapshots, role-based access, Redis-backed attempt coordination, and automated CI checks. My work spans **[ADD: the responsibilities you personally own — for example, system design, API development, data modeling, code review, mentoring, or deployments]**. I also work with C#/.NET and SQL Server; this experience is not yet represented by a public .NET project in my portfolio.
+I build full-stack web applications with a focus on **React, TypeScript, Node.js, and data-driven backend systems**. My current work centers on a role-based online examination platform, where I focus on reliable exam workflows, API design, data integrity, and maintainable application architecture.
+
+I also have experience with **C#/.NET, SQL Server, and Power BI**. My public portfolio currently demonstrates my React/Node.js work; I’m expanding it with further backend and .NET projects.
 
 ---
 
@@ -50,51 +52,42 @@ Full-stack developer with **[ADD: X years]** of professional experience building
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
 </p>
 
-<sub>The public repositories demonstrate the React/TypeScript, Node/Express, PostgreSQL/Prisma, Redis, Docker, and CI parts of this stack. The C#/.NET and SQL Server experience is listed as additional experience and is not yet backed by a public portfolio project.</sub>
-
 ---
 
 ## Featured Project
 
 ### Online Exam Platform
 
-A role-based examination system for administrators, instructors, and students, covering question-bank management, scheduled exams, timed attempts, grading, and reporting.
+A full-stack examination system with separate workflows for administrators, instructors, and students. The platform covers question management, exam scheduling, timed attempts, grading, and reporting.
 
-**Engineering decisions**
+**Engineering highlights**
 
-- **Server-owned exam lifecycle:** The API controls exam timing, expiration, answer revisions, and attempt completion. This prevents the browser clock from being the authority for exam results.
-- **Question snapshots:** Exam questions store snapshots of their text, options, and correct answer. Later changes to the source question bank therefore do not silently rewrite an existing exam.
-- **Attempt integrity:** A unique exam/student constraint prevents duplicate attempts. Answer revisions allow the server to reject stale autosave updates.
-- **Redis coordination:** Redis-backed client leases coordinate access to an active attempt and restrict competing browser-tab sessions. Redis is also part of the session and rate-limit infrastructure; it is not described as a generic cache for all application data.
-- **Relational persistence:** PostgreSQL and Prisma migrations manage users, roles, groups, exams, attempts, subscriptions, notifications, and support records.
-- **Delivery checks:** GitHub Actions runs database migrations, client and server builds, linting, tests, browser and accessibility checks, Docker builds, and Compose smoke checks.
+- **Server-authoritative exam lifecycle:** The API owns timing, expiration, answer updates, and attempt completion.
+- **Immutable question snapshots:** Existing exams retain the question content and answer options they were created with.
+- **Attempt integrity:** Database constraints prevent duplicate attempts, while answer revisions reject stale autosave updates.
+- **Redis-backed coordination:** Client leases help prevent competing browser tabs from controlling the same active attempt.
+- **Operational safeguards:** Includes isolated test configuration, structured logging, graceful shutdown, health checks, and Docker-based development workflows.
 
 **Stack:** React 19, TypeScript, Vite, Tailwind CSS 4, Node.js 22, Express, PostgreSQL, Prisma, Redis, MinIO, Docker Compose.
 
-**Repository:** [hamoontakhmiri1984/online-exam-v1](https://github.com/hamoontakhmiri1984/online-exam-v1)
-
-**Live demo:** [ADD: verified public deployment URL, or remove this line if no public deployment is available]
+**Repository:** [online-exam-v1](https://github.com/hamoontakhmiri1984/online-exam-v1)
 
 ---
 
-## Additional Project — Frontend Case Study
+## Additional Project
 
 ### React Product Store
 
-A client-side product catalogue built against the public DummyJSON API. It is included as a focused frontend case study, not presented as a full-stack commerce system.
+A frontend case study for a product catalogue using the public DummyJSON API. It demonstrates practical client-side state management and data-fetching patterns; it is not presented as a custom commerce backend.
 
-**Technical decisions**
+- TanStack Query for server-state fetching, caching, and pagination.
+- URL-synchronized search, sorting, filters, and page state.
+- Zustand for persistent cart state, with totals derived through selectors.
+- Separate API services, query keys, hooks, and UI components.
 
-- TanStack Query uses centralized query keys, a 60-second stale time, and `keepPreviousData` for paginated product queries.
-- Search, sorting, filters, and pagination are managed in a custom hook and synchronized with URL query parameters. Search input is debounced before query state changes.
-- Zustand persists only cart items. Totals are derived with selectors rather than stored as duplicate state.
-- API access is isolated in a service module, separate from UI components.
+**Stack:** React 19, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, Axios, Material UI.
 
-**Stack:** React 19.2, TypeScript, Vite 7, Tailwind CSS 4, TanStack Query 5, Zustand 5, Axios, Material UI.
-
-**Repository:** [hamoontakhmiri1984/react-product-store](https://github.com/hamoontakhmiri1984/react-product-store)
-
-**Live demo:** [VERIFY: https://react-product-store-zeta.vercel.app/ before publishing as an active demo]
+**Repository:** [react-product-store](https://github.com/hamoontakhmiri1984/react-product-store)
 
 ---
 
