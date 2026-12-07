@@ -7,7 +7,7 @@
 
 ---
 
-## About Me
+## <img src="https://img.shields.io/badge/-%F0%9F%91%8B%20ABOUT%20ME-0EA5E9?style=for-the-badge" alt="About Me" />
 
 I build full-stack web applications with a focus on **React, TypeScript, Node.js, and data-driven backend systems**. My current work centers on a role-based online examination platform, where I focus on reliable exam workflows, API design, data integrity, and maintainable application architecture.
 
@@ -15,11 +15,9 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 
 ---
 
-## Technical Stack
+## <img src="https://img.shields.io/badge/-%F0%9F%92%BB%20TECHNICAL%20STACK-2563EB?style=for-the-badge" alt="Technical Stack" />
 
-<p align="left">
-  <img src="https://img.shields.io/badge/🎨%20Frontend-2563EB?style=for-the-badge&logo=react&logoColor=white" alt="Frontend" />
-</p>
+**🎨 Frontend**
 <p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=react,ts,js,vite,tailwind&perline=5" alt="React, TypeScript, JavaScript, Vite, Tailwind CSS" />
@@ -27,18 +25,14 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 </p>
 <p align="left"><sub>Also: TanStack Query · Zustand</sub></p>
 
-<p align="left">
-  <img src="https://img.shields.io/badge/⚙️%20Backend-7C3AED?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Backend" />
-</p>
+**⚙️ Backend**
 <p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=nodejs,express,cs,dotnet&perline=4" alt="Node.js, Express, C#, .NET" />
   </a>
 </p>
 
-<p align="left">
-  <img src="https://img.shields.io/badge/🗄️%20Data-D97706?style=for-the-badge&logo=postgresql&logoColor=white" alt="Data" />
-</p>
+**🗄️ Data**
 <p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=postgres,prisma,redis&perline=3" alt="PostgreSQL, Prisma, Redis" />
@@ -46,9 +40,7 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 </p>
 <p align="left"><sub>Also: SQL Server · Entity Framework Core</sub></p>
 
-<p align="left">
-  <img src="https://img.shields.io/badge/🚀%20DevOps-16A34A?style=for-the-badge&logo=docker&logoColor=white" alt="DevOps" />
-</p>
+**🚀 DevOps**
 <p align="left">
   <a href="https://skillicons.dev">
     <img src="https://skillicons.dev/icons?i=docker,git,github,githubactions&perline=4" alt="Docker, Git, GitHub, GitHub Actions" />
@@ -58,7 +50,7 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 
 ---
 
-## Featured Project
+## <img src="https://img.shields.io/badge/-%E2%AD%90%20FEATURED%20PROJECT-7C3AED?style=for-the-badge" alt="Featured Project" />
 
 ### Online Exam Platform
 
@@ -78,7 +70,7 @@ A full-stack examination system with separate workflows for administrators, inst
 
 ---
 
-## Additional Project
+## <img src="https://img.shields.io/badge/-%F0%9F%9A%80%20ADDITIONAL%20PROJECT-0891B2?style=for-the-badge" alt="Additional Project" />
 
 ### React Product Store
 
@@ -95,7 +87,7 @@ A frontend case study for a product catalogue using the public DummyJSON API. It
 
 ---
 
-## GitHub Activity
+## <img src="https://img.shields.io/badge/-%F0%9F%93%88%20GITHUB%20ACTIVITY-16A34A?style=for-the-badge" alt="GitHub Activity" />
 
 <p align="center">
   <img
@@ -112,7 +104,7 @@ A frontend case study for a product catalogue using the public DummyJSON API. It
 
 ---
 
-## Contact
+## <img src="https://img.shields.io/badge/-%F0%9F%93%AC%20CONTACT-D97706?style=for-the-badge" alt="Contact" />
 
 <p align="left">
   <a href="mailto:hamoon.takhmiri1984@gmail.com">
