@@ -1,51 +1,98 @@
-# Hi, I'm Hamoon 👋
+<p align="center">
+  <img
+    src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=3500&pause=1000&color=00F7FF&center=true&vCenter=true&width=950&lines=Hi+there+%F0%9F%91%8B+I'm+Hamoon;Full-Stack+Web+Developer;React+%26+TypeScript+%7C+Node.js+%7C+C%23+%2F+.NET"
+    alt="Hi, I'm Hamoon — Full-Stack Web Developer"
+  />
+</p>
 
-I'm a full-stack web developer who enjoys working across the different parts of a web application — building interfaces, connecting APIs, and working with data.
+---
 
-Most of my recent hands-on work is with **React, TypeScript, and Node.js**. I also work with **C#, ASP.NET MVC, and Entity Framework Code First**, and have used both **PostgreSQL** and **SQL Server**.
+## 🚀 About Me
 
-## Technologies I work with
+I'm a **Full-Stack Web Developer** interested in building web applications from the user interface to the API and data layer.
 
-- **Frontend:** React, JavaScript, TypeScript, Redux
-- **UI:** Tailwind CSS, Bootstrap
-- **Backend:** Node.js, Express, C#, ASP.NET MVC
-- **Data access:** Prisma, Entity Framework Code First
-- **Databases:** PostgreSQL, SQL Server
-- **Tools:** Docker, Git, GitHub
+Most of my recent hands-on work is with **React, TypeScript, and Node.js**. I also work with **C#, ASP.NET MVC, and Entity Framework Code First**, and have used **PostgreSQL** and **SQL Server**.
 
-## Selected projects
+- 🧩 I enjoy clear component structure and maintainable application architecture.
+- ⚛️ I work with React, TypeScript, and practical state-management patterns.
+- 🔌 I build and connect APIs and work with relational databases.
+- 📚 I keep learning by building and improving real projects.
 
-### [Online Exam System](https://github.com/hamoontakhmiri1984/online-exam-v1)
+---
 
-A full-stack platform for managing online exams, with separate workflows for administrators, instructors, and students. The project includes exam and question management, timed exam sessions, and reporting.
+## 🛠 Tech Stack
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=react,ts,js,vite,html,css,tailwind,redux,nodejs,express,cs,dotnet,postgres,prisma,redis,docker,git,github,vscode" alt="Technologies: React, TypeScript, JavaScript, Vite, HTML, CSS, Tailwind, Redux, Node.js, Express, C#, .NET, PostgreSQL, Prisma, Redis, Docker, Git, GitHub, VS Code" />
+</p>
+
+---
+
+## ⭐ Featured Projects
+
+### 📝 Online Exam System
+
+A full-stack platform for managing online exams, with separate workflows for administrators, instructors, and students.
+
+- 🔐 Role-based access for administrators, instructors, and students
+- 🧠 Exam and question-bank management
+- ⏱ Timed exam sessions and submission flow
+- 📊 Attempt tracking, dashboards, and reports
 
 **Stack:** React, TypeScript, Vite, Node.js, Express, PostgreSQL, Prisma, Redis, Docker.
 
-### [React Product Store](https://github.com/hamoontakhmiri1984/react-product-store)
+📦 **[Repository](https://github.com/hamoontakhmiri1984/online-exam-v1)**
 
-A frontend-focused product browsing app. I built it to work through practical interface problems such as search, filtering, pagination, server-state handling, and a persistent cart.
+---
+
+### 🛍️ React Product Store
+
+A product-browsing frontend focused on practical application patterns and a responsive shopping experience.
+
+- 🔎 Product search, filtering, and sorting
+- 📄 Pagination and URL-synced page state
+- ⚡ Server-state management with TanStack Query
+- 🛒 Persistent cart state with Zustand
 
 **Stack:** React, TypeScript, Vite, TanStack Query, Zustand, Tailwind CSS.
 
-## What I care about as a developer
+📦 **[Repository](https://github.com/hamoontakhmiri1984/react-product-store)**
 
-I like understanding how the pieces of an application fit together: keeping components focused, choosing the right place for state, making APIs predictable, and keeping data flows easy to follow. I’m interested in writing software that is straightforward to work on and improve, not just code that works once.
+---
 
-I started programming with Pascal, C, FoxPro, and Visual Basic. These days, my focus is on modern web development.
+## 📊 GitHub Stats
 
-## GitHub activity
-
-<p align="left">
-  <img src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg" alt="GitHub activity and repository stats" />
+<p align="center">
+  <img
+    height="180"
+    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg"
+    alt="GitHub profile statistics"
+  />
+  <img
+    height="180"
+    src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg"
+    alt="Most used programming languages"
+  />
 </p>
 
+---
+
+## 📫 Connect with me
+
 <p align="left">
-  <img src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg" alt="Languages across public repositories" />
+  <a href="mailto:hamoon.takhmiri1984@gmail.com">
+    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  <a href="https://github.com/hamoontakhmiri1984">
+    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
 </p>
 
-_These cards are generated from GitHub's public repository data and refreshed daily._
+---
 
-## Contact
-
-- [GitHub](https://github.com/hamoontakhmiri1984)
-- [Email](mailto:hamoon.takhmiri1984@gmail.com)
+<p align="center">
+  <b>
+    💡 Always learning, building, and improving.<br/>
+    🤝 Open to collaboration on interesting web development projects.
+  </b>
+</p>
