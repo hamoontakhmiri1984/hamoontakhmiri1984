@@ -1,6 +1,12 @@
 name: Update profile stats
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - .github/workflows/update-profile-stats.yml
   workflow_dispatch:
   schedule:
     - cron: "23 4 * * *"
@@ -12,100 +18,121 @@ jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate profile cards
+      - name: Generate profile cards from GitHub data
         uses: actions/github-script@v7
         with:
           script: |
-            const username = context.repo.owner;
-            const { data: user } = await github.rest.users.getByUsername({ username });
-            const { data: repos } = await github.rest.repos.listForUser({
-              username,
-              type: "owner",
-              per_page: 100,
-              sort: "updated"
-            });
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const branch = context.ref.replace("refs/heads/", "");
+            const username = owner;
 
-            const publicRepos = repos.filter(r => !r.fork);
-            const stars = repos.reduce((sum, r) => sum + r.stargazers_count, 0);
-            const forks = repos.reduce((sum, r) => sum + r.forks_count, 0);
+            const [{ data: user }, repositories] = await Promise.all([
+              github.rest.users.getByUsername({ username }),
+              github.paginate(github.rest.repos.listForUser, {
+                username,
+                type: "owner",
+                per_page: 100
+              })
+            ]);
+
+            const publicRepos = repositories.filter(item => !item.private);
+            const authoredRepos = publicRepos.filter(item => !item.fork);
+            const totalStars = publicRepos.reduce((sum, item) => sum + item.stargazers_count, 0);
+            const totalForks = publicRepos.reduce((sum, item) => sum + item.forks_count, 0);
 
             const languageTotals = {};
-            for (const repo of publicRepos) {
-              if (repo.language) {
-                languageTotals[repo.language] = (languageTotals[repo.language] || 0) + 1;
+            for (const item of authoredRepos) {
+              const { data: languages } = await github.rest.repos.listLanguages({
+                owner: item.owner.login,
+                repo: item.name
+              });
+              for (const [language, bytes] of Object.entries(languages)) {
+                languageTotals[language] = (languageTotals[language] || 0) + bytes;
               }
             }
-            const languages = Object.entries(languageTotals)
-              .sort((a, b) => b[1] - a[1])
-              .slice(0, 6);
 
-            const esc = s => String(s).replace(/[&<>"']/g, c => ({
-              "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
-            }[c]));
-            const card = (title, body, height) => `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="${height}" viewBox="0 0 495 ${height}">
-              <rect x="1" y="1" width="493" height="${height - 2}" rx="14" fill="#0d1117" stroke="#30363d"/>
-              <text x="24" y="36" fill="#e6edf3" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">${esc(title)}</text>
-              ${body}
-              <text x="24" y="${height - 15}" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif" font-size="10">Updated ${new Date().toISOString().slice(0, 10)} · Public GitHub data</text>
-            </svg>`;
+            const topLanguages = Object.entries(languageTotals)
+              .sort((a, b) => b[1] - a[1])
+              .slice(0, 5);
+            const totalLanguageBytes = topLanguages.reduce((sum, item) => sum + item[1], 0);
+            const number = value => new Intl.NumberFormat("en-US").format(value);
+            const escapeXml = value => String(value).replace(/[&<>"']/g, character => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&apos;"
+            }[character]));
+
+            const colors = ["#7aa2f7", "#bb9af7", "#9ece6a", "#e0af68", "#7dcfff"];
+            const baseSvg = (title, body) => [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="220" viewBox="0 0 495 220">',
+              '<rect x="1" y="1" width="493" height="218" rx="14" fill="#1a1b27" stroke="#414868"/>',
+              '<text x="25" y="38" fill="#c0caf5" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">' + escapeXml(title) + '</text>',
+              body,
+              '<text x="25" y="204" fill="#565f89" font-family="Segoe UI,Arial,sans-serif" font-size="10">Updated ' + new Date().toISOString().slice(0, 10) + ' · Public GitHub data</text>',
+              '</svg>'
+            ].join("\n");
 
             const metrics = [
               ["Public repositories", publicRepos.length],
-              ["Stars", stars],
-              ["Forks", forks],
+              ["Stars", totalStars],
+              ["Forks", totalForks],
               ["Followers", user.followers]
             ];
-            const metricSvg = metrics.map((m, i) => {
-              const x = 24 + (i % 2) * 235;
-              const y = 82 + Math.floor(i / 2) * 68;
-              return `<text x="${x}" y="${y}" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif" font-size="12">${esc(m[0])}</text>
-                <text x="${x}" y="${y + 27}" fill="#58a6ff" font-family="Segoe UI,Arial,sans-serif" font-size="22" font-weight="600">${m[1]}</text>`;
-            }).join("");
-            const stats = card("GitHub overview", metricSvg, 230);
 
-            const max = Math.max(1, ...languages.map(x => x[1]));
-            const languageSvg = languages.map(([name, count], i) => {
-              const y = 72 + i * 31;
-              const width = Math.round(300 * count / max);
-              return `<text x="24" y="${y}" fill="#c9d1d9" font-family="Segoe UI,Arial,sans-serif" font-size="12">${esc(name)}</text>
-                <rect x="150" y="${y - 12}" width="300" height="9" rx="4" fill="#21262d"/>
-                <rect x="150" y="${y - 12}" width="${width}" height="9" rx="4" fill="#2f81f7"/>
-                <text x="460" y="${y}" text-anchor="end" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif" font-size="10">${count}</text>`;
-            }).join("") || '<text x="24" y="80" fill="#8b949e" font-family="Segoe UI,Arial,sans-serif" font-size="12">No language data available yet</text>';
-            const langs = card("Languages across public non-fork repositories", languageSvg, Math.max(125, 92 + languages.length * 31));
+            const statsBody = metrics.map((item, index) => {
+              const x = 28 + (index % 2) * 230;
+              const y = 91 + Math.floor(index / 2) * 63;
+              return [
+                '<text x="' + x + '" y="' + y + '" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="12">' + escapeXml(item[0]) + '</text>',
+                '<text x="' + x + '" y="' + (y + 27) + '" fill="#7aa2f7" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="600">' + number(item[1]) + '</text>'
+              ].join("\n");
+            }).join("\n");
+            const statsSvg = baseSvg("GitHub Overview", statsBody);
 
-            await github.rest.repos.createOrUpdateFileContents({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              path: "profile/stats.svg",
-              message: "chore: refresh GitHub profile stats",
-              content: Buffer.from(stats).toString("base64"),
-              branch: context.ref.replace("refs/heads/", "")
-            }).catch(async error => {
-              if (error.status !== 422) throw error;
-              const { data: existing } = await github.rest.repos.getContent({
-                owner: context.repo.owner, repo: context.repo.repo, path: "profile/stats.svg"
+            const languageBody = topLanguages.length
+              ? topLanguages.map((item, index) => {
+                  const language = item[0];
+                  const bytes = item[1];
+                  const percentage = totalLanguageBytes ? (bytes / totalLanguageBytes) * 100 : 0;
+                  const y = 76 + index * 25;
+                  const barWidth = Math.round(245 * percentage / 100);
+                  return [
+                    '<text x="25" y="' + y + '" fill="#c0caf5" font-family="Segoe UI,Arial,sans-serif" font-size="11">' + escapeXml(language) + '</text>',
+                    '<rect x="150" y="' + (y - 10) + '" width="245" height="8" rx="4" fill="#292e42"/>',
+                    '<rect x="150" y="' + (y - 10) + '" width="' + barWidth + '" height="8" rx="4" fill="' + colors[index] + '"/>',
+                    '<text x="465" y="' + y + '" text-anchor="end" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="10">' + percentage.toFixed(1) + '%</text>'
+                  ].join("\n");
+                }).join("\n")
+              : '<text x="25" y="90" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="12">No language data found in public repositories.</text>';
+            const languagesSvg = baseSvg("Top Languages · by code bytes", languageBody);
+
+            async function writeSvg(path, content, message) {
+              let sha;
+              try {
+                const { data: existing } = await github.rest.repos.getContent({
+                  owner,
+                  repo,
+                  path,
+                  ref: branch
+                });
+                if (!Array.isArray(existing)) sha = existing.sha;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+
+              await github.rest.repos.createOrUpdateFileContents({
+                owner,
+                repo,
+                path,
+                message,
+                content: Buffer.from(content, "utf8").toString("base64"),
+                sha,
+                branch
               });
-              return github.rest.repos.createOrUpdateFileContents({
-                owner: context.repo.owner, repo: context.repo.repo, path: "profile/stats.svg",
-                message: "chore: refresh GitHub profile stats",
-                content: Buffer.from(stats).toString("base64"), sha: existing.sha,
-                branch: context.ref.replace("refs/heads/", "")
-              });
-            });
+            }
 
-            const { data: existingLang } = await github.rest.repos.getContent({
-              owner: context.repo.owner, repo: context.repo.repo, path: "profile/languages.svg"
-            }).catch(async error => {
-              if (error.status !== 404) throw error;
-              return { data: null };
-            });
-            await github.rest.repos.createOrUpdateFileContents({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              path: "profile/languages.svg",
-              message: "chore: refresh GitHub language stats",
-              content: Buffer.from(langs).toString("base64"),
-              sha: existingLang?.sha,
-              branch: context.ref.replace("refs/heads/", "")
-            });
+            await writeSvg("profile/stats.svg", statsSvg, "chore: refresh GitHub stats card");
+            await writeSvg("profile/languages.svg", languagesSvg, "chore: refresh language stats card");
