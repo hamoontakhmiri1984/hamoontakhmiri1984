@@ -36,18 +36,51 @@ jobs:
               })
             ]);
 
-            const publicRepos = repositories.filter(item => !item.private);
-            const authoredRepos = publicRepos.filter(item => !item.fork);
+            const publicRepos = repositories.filter(item => !item.private && !item.fork);
             const totalStars = publicRepos.reduce((sum, item) => sum + item.stargazers_count, 0);
             const totalForks = publicRepos.reduce((sum, item) => sum + item.forks_count, 0);
 
+            let totalCommits = 0;
+            let totalPullRequests = 0;
+            let totalIssues = 0;
             const languageTotals = {};
-            for (const item of authoredRepos) {
-              const { data: languages } = await github.rest.repos.listLanguages({
-                owner: item.owner.login,
-                repo: item.name
-              });
-              for (const [language, bytes] of Object.entries(languages)) {
+
+            for (const item of publicRepos) {
+              const repoName = item.name;
+
+              const [commits, pullRequests, issues, languages] = await Promise.all([
+                github.paginate(github.rest.repos.listCommits, {
+                  owner,
+                  repo: repoName,
+                  per_page: 100
+                }, response => response.data
+                  .filter(commit => commit.author?.login?.toLowerCase() === username.toLowerCase())
+                  .map(commit => commit.sha)),
+                github.paginate(github.rest.pulls.list, {
+                  owner,
+                  repo: repoName,
+                  state: "all",
+                  per_page: 100
+                }, response => response.data
+                  .filter(pr => pr.user?.login?.toLowerCase() === username.toLowerCase())
+                  .map(pr => pr.number)),
+                github.paginate(github.rest.issues.listForRepo, {
+                  owner,
+                  repo: repoName,
+                  state: "all",
+                  per_page: 100
+                }, response => response.data
+                  .filter(issue => !issue.pull_request &&
+                    issue.user?.login?.toLowerCase() === username.toLowerCase())
+                  .map(issue => issue.number)),
+                github.rest.repos.listLanguages({ owner, repo: repoName })
+              ]);
+
+              totalCommits += commits.length;
+              totalPullRequests += pullRequests.length;
+              totalIssues += issues.length;
+
+              for (const [language, bytes] of Object.entries(languages.data)) {
                 languageTotals[language] = (languageTotals[language] || 0) + bytes;
               }
             }
@@ -66,31 +99,34 @@ jobs:
             }[character]));
 
             const colors = ["#7aa2f7", "#bb9af7", "#9ece6a", "#e0af68", "#7dcfff"];
-            const baseSvg = (title, body) => [
-              '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="220" viewBox="0 0 495 220">',
-              '<rect x="1" y="1" width="493" height="218" rx="14" fill="#1a1b27" stroke="#414868"/>',
-              '<text x="25" y="38" fill="#c0caf5" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">' + escapeXml(title) + '</text>',
-              body,
-              '<text x="25" y="204" fill="#565f89" font-family="Segoe UI,Arial,sans-serif" font-size="10">Updated ' + new Date().toISOString().slice(0, 10) + ' · Public GitHub data</text>',
-              '</svg>'
-            ].join("\n");
-
-            const metrics = [
+            const statsHeight = 282;
+            const statsMetrics = [
               ["Public repositories", publicRepos.length],
+              ["Commits", totalCommits],
+              ["Pull requests", totalPullRequests],
+              ["Issues", totalIssues],
               ["Stars", totalStars],
               ["Forks", totalForks],
               ["Followers", user.followers]
             ];
 
-            const statsBody = metrics.map((item, index) => {
+            const statsBody = statsMetrics.map((item, index) => {
               const x = 28 + (index % 2) * 230;
-              const y = 91 + Math.floor(index / 2) * 63;
+              const y = 78 + Math.floor(index / 2) * 48;
               return [
                 '<text x="' + x + '" y="' + y + '" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="12">' + escapeXml(item[0]) + '</text>',
-                '<text x="' + x + '" y="' + (y + 27) + '" fill="#7aa2f7" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="600">' + number(item[1]) + '</text>'
+                '<text x="' + x + '" y="' + (y + 20) + '" fill="' + colors[index % colors.length] + '" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="600">' + number(item[1]) + '</text>'
               ].join("\n");
             }).join("\n");
-            const statsSvg = baseSvg("GitHub Overview", statsBody);
+
+            const statsSvg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="' + statsHeight + '" viewBox="0 0 495 ' + statsHeight + '">',
+              '<rect x="1" y="1" width="493" height="' + (statsHeight - 2) + '" rx="14" fill="#1a1b27" stroke="#414868"/>',
+              '<text x="25" y="38" fill="#c0caf5" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">GitHub Overview</text>',
+              statsBody,
+              '<text x="25" y="266" fill="#565f89" font-family="Segoe UI,Arial,sans-serif" font-size="10">Updated ' + new Date().toISOString().slice(0, 10) + ' · Public repositories only</text>',
+              '</svg>'
+            ].join("\n");
 
             const languageBody = topLanguages.length
               ? topLanguages.map((item, index) => {
@@ -107,7 +143,15 @@ jobs:
                   ].join("\n");
                 }).join("\n")
               : '<text x="25" y="90" fill="#a9b1d6" font-family="Segoe UI,Arial,sans-serif" font-size="12">No language data found in public repositories.</text>';
-            const languagesSvg = baseSvg("Top Languages · by code bytes", languageBody);
+
+            const languagesSvg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="220" viewBox="0 0 495 220">',
+              '<rect x="1" y="1" width="493" height="218" rx="14" fill="#1a1b27" stroke="#414868"/>',
+              '<text x="25" y="38" fill="#c0caf5" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="600">Top Languages · by code bytes</text>',
+              languageBody,
+              '<text x="25" y="204" fill="#565f89" font-family="Segoe UI,Arial,sans-serif" font-size="10">Updated ' + new Date().toISOString().slice(0, 10) + ' · Public repositories only</text>',
+              '</svg>'
+            ].join("\n");
 
             async function writeSvg(path, content, message) {
               let sha;
