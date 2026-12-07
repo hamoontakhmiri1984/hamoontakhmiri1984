@@ -1,90 +1,51 @@
-<p align="center">
-  <img
-    src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&duration=6000&pause=1200&color=00F7FF&center=true&vCenter=true&width=950&lines=Hi+there+👋+I'm+Hamoon;Frontend+Developer+⚛️+React+%26+TypeScript;🚀+Building+clean%2C+scalable+web+applications"
-  />
-</p>
+# Hi, I'm Hamoon 👋
 
----
+I'm a full-stack web developer who enjoys working across the different parts of a web application — building interfaces, connecting APIs, and working with data.
 
-## 🚀 About Me
+Most of my recent hands-on work is with **React, TypeScript, and Node.js**. I also work with **C#, ASP.NET MVC, and Entity Framework Code First**, and have used both **PostgreSQL** and **SQL Server**.
 
-Results-driven **Frontend Developer** with solid experience building production-ready UIs with **React** and **TypeScript**.
+## Technologies I work with
 
-- 🧱 Passionate about clean architecture and modular state management (Redux, Zustand, React Query)
-- 🎨 Strong sense for UI/UX — fast, modern, scalable web applications
-- 🛠 Advocate for maintainable code and solid engineering practices
-- 📚 Committed to continuous learning, teamwork, and building meaningful digital products
+- **Frontend:** React, JavaScript, TypeScript, Redux
+- **UI:** Tailwind CSS, Bootstrap
+- **Backend:** Node.js, Express, C#, ASP.NET MVC
+- **Data access:** Prisma, Entity Framework Code First
+- **Databases:** PostgreSQL, SQL Server
+- **Tools:** Docker, Git, GitHub
 
----
+## Selected projects
 
-## 🛠 Tech Stack
+### [Online Exam System](https://github.com/hamoontakhmiri1984/online-exam-v1)
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=react,ts,js,vite,html,css,tailwind,redux,git,github,vscode,nodejs" />
-</p>
+A full-stack platform for managing online exams, with separate workflows for administrators, instructors, and students. The project includes exam and question management, timed exam sessions, and reporting.
 
----
+**Stack:** React, TypeScript, Vite, Node.js, Express, PostgreSQL, Prisma, Redis, Docker.
 
-## ⭐ Featured Projects
+### [React Product Store](https://github.com/hamoontakhmiri1984/react-product-store)
 
-### 📝 Online Exam System
+A frontend-focused product browsing app. I built it to work through practical interface problems such as search, filtering, pagination, server-state handling, and a persistent cart.
 
-A full-featured **online exam management platform** built with React 19, TypeScript, Vite, and Tailwind CSS v4. Supports three role-based access levels (SuperAdmin / Instructor / Student), full exam CRUD, an Excel-based question bank importer, a secure timed exam runner with auto-submit and a review stage, real-time attempt tracking, dashboards & reports, and a polished dark mode.
+**Stack:** React, TypeScript, Vite, TanStack Query, Zustand, Tailwind CSS.
 
-- 🔐 Role-based access control (SuperAdmin, Instructor, Student)
-- ⏱ Timed exam runner with auto-submit, warnings, and a review step
-- 📊 Attempt tracking with live dashboards & reports
-- 📥 Excel import/export for the question bank
-- 🌗 Full dark mode support
+## What I care about as a developer
 
-🔗 **Live Demo:** https://online-exam-typescript.vercel.app/  
-📦 **Repository:** https://github.com/hamoontakhmiri1984/online-exam-typescript
+I like understanding how the pieces of an application fit together: keeping components focused, choosing the right place for state, making APIs predictable, and keeping data flows easy to follow. I’m interested in writing software that is straightforward to work on and improve, not just code that works once.
 
----
+I started programming with Pascal, C, FoxPro, and Visual Basic. These days, my focus is on modern web development.
 
-### 🛍️ React Product Store
-
-A modern e-commerce frontend demonstrating real-world architecture, React Query, Zustand, advanced filtering, sorting, and a fully responsive UI.
-
-🔗 **Live Demo:** https://react-product-store-zeta.vercel.app/  
-📦 **Repository:** https://github.com/hamoontakhmiri1984/react-product-store
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img
-    height="160"
-    src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=hamoontakhmiri1984&show_icons=true&theme=tokyonight"
-  />
-  <img
-    height="160"
-    src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api/top-langs/?username=hamoontakhmiri1984&layout=compact&theme=tokyonight"
-  />
-</p>
-
----
-
-## 📫 Connect with me
+## GitHub activity
 
 <p align="left">
-  <a href="mailto:hamoon.takhmiri1984@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://github.com/hamoontakhmiri1984">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-  <a href="https://linkedin.com/in/YOUR_LINKEDIN_USERNAME">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
+  <img src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/stats.svg" alt="GitHub activity and repository stats" />
 </p>
 
----
-
-<p align="center">
-  <b>
-    💡 Always open to collaboration and exciting React / TypeScript challenges <br/>
-    🤝 Let's build impactful solutions together!
-  </b>
+<p align="left">
+  <img src="https://raw.githubusercontent.com/hamoontakhmiri1984/hamoontakhmiri1984/main/profile/languages.svg" alt="Languages across public repositories" />
 </p>
+
+_These cards are generated from GitHub's public repository data and refreshed daily._
+
+## Contact
+
+- [GitHub](https://github.com/hamoontakhmiri1984)
+- [Email](mailto:hamoon.takhmiri1984@gmail.com)
