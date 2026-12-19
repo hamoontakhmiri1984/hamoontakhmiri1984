@@ -19,30 +19,29 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 
 **🎨 Frontend**
 <p align="left">
-  <a href="https://github.com/LelouchFR/skill-icons">
-    <img src="https://go-skill-icons.vercel.app/api/icons?i=react,typescript,javascript,vite,tailwindcss,tanstack,zustand&perline=7" alt="React, TypeScript, JavaScript, Vite, Tailwind CSS, TanStack Query, Zustand" />
-  </a>
+  <img src="https://skillicons.dev/icons?i=react,ts,js,vite,tailwind&theme=dark&perline=5" alt="React, TypeScript, JavaScript, Vite, Tailwind CSS" />
+</p>
+<p align="left">
+  <img src="https://img.shields.io/badge/TanStack%20Query-FF4154?style=for-the-badge&logo=tanstack&logoColor=white" alt="TanStack Query" />
+  <img src="https://img.shields.io/badge/Zustand-443E38?style=for-the-badge" alt="Zustand" />
 </p>
 
 **⚙️ Backend**
 <p align="left">
-  <a href="https://github.com/LelouchFR/skill-icons">
-    <img src="https://go-skill-icons.vercel.app/api/icons?i=nodejs,expressjs,cs,dotnet&perline=4" alt="Node.js, Express, C#, .NET" />
-  </a>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,cs,dotnet&theme=dark&perline=4" alt="Node.js, Express, C#, .NET" />
 </p>
 
 **🗄️ Data**
 <p align="left">
-  <a href="https://github.com/LelouchFR/skill-icons">
-    <img src="https://go-skill-icons.vercel.app/api/icons?i=postgresql,prisma,redis,sqlserver,dotnet&perline=5" alt="PostgreSQL, Prisma, Redis, SQL Server, Entity Framework Core (.NET)" />
-  </a>
+  <img src="https://skillicons.dev/icons?i=postgres,prisma,redis&theme=dark&perline=3" alt="PostgreSQL, Prisma, Redis" />
+  <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="Microsoft SQL Server" />
+  <img src="https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Entity Framework Core" />
 </p>
 
 **🚀 DevOps**
 <p align="left">
-  <a href="https://github.com/LelouchFR/skill-icons">
-    <img src="https://go-skill-icons.vercel.app/api/icons?i=docker,git,github,githubactions&perline=4" alt="Docker, Docker Compose, Git, GitHub, GitHub Actions" />
-  </a>
+  <img src="https://skillicons.dev/icons?i=docker,git,github,githubactions&theme=dark&perline=4" alt="Docker, Git, GitHub, GitHub Actions" />
+  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
 </p>
 
 ---
