@@ -34,14 +34,14 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
 **🗄️ Data**
 <p align="left">
   <img src="https://skillicons.dev/icons?i=postgres,prisma,redis&theme=dark&perline=3" alt="PostgreSQL, Prisma, Redis" />
-  <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="Microsoft SQL Server" />
-  <img src="https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt="Entity Framework Core" />
+  <img height="48" src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="Microsoft SQL Server" title="Microsoft SQL Server" />
+  <img height="48" src="https://skillicons.dev/icons?i=dotnet&theme=dark" alt="Entity Framework Core (.NET)" title="Entity Framework Core" />
 </p>
 
 **🚀 DevOps**
 <p align="left">
   <img src="https://skillicons.dev/icons?i=docker,git,github,githubactions&theme=dark&perline=4" alt="Docker, Git, GitHub, GitHub Actions" />
-  <img src="https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
+  <img height="48" src="https://raw.githubusercontent.com/docker/compose/main/logo.png" alt="Docker Compose" title="Docker Compose" />
 </p>
 
 ---
