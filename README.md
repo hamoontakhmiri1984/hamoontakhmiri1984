@@ -22,8 +22,8 @@ I also have experience with **C#/.NET, SQL Server, and Power BI**. My public por
   <img src="https://skillicons.dev/icons?i=react,ts,js,vite,tailwind&theme=dark&perline=5" alt="React, TypeScript, JavaScript, Vite, Tailwind CSS" />
 </p>
 <p align="left">
-  <img src="https://img.shields.io/badge/TanStack%20Query-FF4154?style=for-the-badge&logo=tanstack&logoColor=white" alt="TanStack Query" />
-  <img src="https://img.shields.io/badge/Zustand-443E38?style=for-the-badge" alt="Zustand" />
+  <img height="48" src="https://tanstack.com/images/logos/logo-color-100.png" alt="TanStack Query" title="TanStack Query" />
+  <img height="48" src="https://raw.githubusercontent.com/pmndrs/zustand/main/docs/bear.jpg" alt="Zustand" title="Zustand" />
 </p>
 
 **⚙️ Backend**
